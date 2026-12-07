@@ -20,6 +20,7 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 digest-kotlin = { module = "io.github.kotlinmania:digest-kotlin", version = "0.1.0" }
 sha1-kotlin = { module = "io.github.kotlinmania:sha1-kotlin", version = "0.1.3" }
 sha2-kotlin = { module = "io.github.kotlinmania:sha2-kotlin", version = "0.1.0" }
+zeroize-kotlin = { module = "io.github.kotlinmania:zeroize-kotlin", version = "0.1.2" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 [bundles]
@@ -29,4 +30,5 @@ hmac-commonMain = [
 hmac-commonTest = [
   "sha1-kotlin",
   "sha2-kotlin",
+  "zeroize-kotlin",
 ]
