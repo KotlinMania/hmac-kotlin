@@ -89,7 +89,7 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 
 ```kotlin
 dependencies {
-    implementation("io.github.kotlinmania:hmac-kotlin:0.1.3")
+    implementation("io.github.kotlinmania:hmac-kotlin:0.1.4")
 }
 ```
 
@@ -112,7 +112,7 @@ dependencies {
 
 ### Porting guidelines
 
-See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
+See [AGENTS.md](AGENTS.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
 
 ### License
 
