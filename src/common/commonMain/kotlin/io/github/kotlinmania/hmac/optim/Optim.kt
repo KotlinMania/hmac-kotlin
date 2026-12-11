@@ -27,8 +27,10 @@ import io.github.kotlinmania.digest.genericarray.typenum.U256
 import io.github.kotlinmania.hmac.IPAD
 import io.github.kotlinmania.hmac.OPAD
 import io.github.kotlinmania.hmac.getDerKey
+import io.github.kotlinmania.hmac.simple.reset
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.raw.fromRef
@@ -49,7 +51,15 @@ public open class HmacCore<D>(
     public var digest: Core,
     public var opadDigest: Core,
     public var ipadDigest: Core,
-) : MacMarker, BufferKindUser, KeySizeUser, BlockSizeUser, OutputSizeUser, KeyInit, UpdateCore, FixedOutputCore, Reset where D : CoreProxy {
+) : MacMarker,
+    BufferKindUser,
+    KeySizeUser,
+    BlockSizeUser,
+    OutputSizeUser,
+    KeyInit,
+    UpdateCore,
+    FixedOutputCore,
+    Reset where D : CoreProxy {
     public open fun clone(): HmacCore<D> = HmacCore(digest = this.digest.clone(), opadDigest = this.opadDigest.clone(), ipadDigest = this.ipadDigest.clone())
 
     public open fun updateBlocks(blocks: List<Block<HmacCore<D>>>) {
@@ -91,14 +101,26 @@ public open class HmacCore<D>(
     }
 }
 
-public fun <D> algorithmNameWriteAlgNameHmacCoreD(f: StringBuilder, writeAlgNameCoreFn: (StringBuilder) -> Any?): Result<Unit, Error> where D : CoreProxy {
-    f.append("Hmac<")
-    when (val tryResult = writeAlgNameCoreFn(f)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
-    return run { f.append(">"); Result.Ok<Unit, Error>(Unit) }
+public fun <D> algorithmNameWriteAlgNameHmacCoreD(f: Formatter, writeAlgNameCoreFn: (Formatter) -> Any?): Result<Unit, Error> where D : CoreProxy {
+    f.writeStr("Hmac<")
+    when (val tryResult = writeAlgNameCoreFn(f)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, Error>(tryResult.errValue())
+    }
+    return run {
+        f.writeStr(">")
+        Result.Ok<Unit, Error>(Unit)
+    }
 }
 
-public fun <D> HmacCore<D>.fmt(f: StringBuilder, writeAlgNameCoreFn: (StringBuilder) -> Any?): Result<Unit, Error> where D : CoreProxy {
-    f.append("HmacCore<")
-    when (val tryResult = writeAlgNameCoreFn(f)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
-    return run { f.append("> { ... }"); Result.Ok<Unit, Error>(Unit) }
+public fun <D> HmacCore<D>.fmt(f: Formatter, writeAlgNameCoreFn: (Formatter) -> Any?): Result<Unit, Error> where D : CoreProxy {
+    f.writeStr("HmacCore<")
+    when (val tryResult = writeAlgNameCoreFn(f)) {
+        is Result.Ok<*, *> -> tryResult.okValue()
+        is Result.Err<*, *> -> return Result.Err<Unit, Error>(tryResult.errValue())
+    }
+    return run {
+        f.writeStr("> { ... }")
+        Result.Ok<Unit, Error>(Unit)
+    }
 }

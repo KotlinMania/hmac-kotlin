@@ -15,13 +15,18 @@ import io.github.kotlinmania.digest.cryptocommon.InvalidLength
 import io.github.kotlinmania.digest.cryptocommon.Key
 import io.github.kotlinmania.digest.cryptocommon.KeySizeUser
 import io.github.kotlinmania.digest.digest.Digest
+import io.github.kotlinmania.digest.digest.finalize
+import io.github.kotlinmania.digest.digest.finalizeReset
+import io.github.kotlinmania.digest.digest.reset
+import io.github.kotlinmania.digest.digest.update
 import io.github.kotlinmania.digest.update
 import io.github.kotlinmania.hmac.IPAD
 import io.github.kotlinmania.hmac.OPAD
 import io.github.kotlinmania.hmac.getDerKey
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
+import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.result.Result
 
 /**
@@ -33,7 +38,12 @@ public open class SimpleHmac<D> internal constructor(
     public var digest: D,
     opadKeyCtorArg: Block<D>,
     ipadKeyCtorArg: Block<D>,
-) : KeySizeUser, MacMarker, KeyInit, Update, OutputSizeUser, FixedOutput where D : Digest, D : BlockSizeUser {
+) : KeySizeUser,
+    MacMarker,
+    KeyInit,
+    Update,
+    OutputSizeUser,
+    FixedOutput where D : Digest, D : BlockSizeUser {
     public var opadKey: Block<D> = opadKeyCtorArg
         internal set
 
@@ -42,7 +52,7 @@ public open class SimpleHmac<D> internal constructor(
 
     public open fun clone(): SimpleHmac<D> = SimpleHmac(digest, opadKey, ipadKey)
 
-    public open fun update(data: List<UByte>) {
+    public override fun update(data: List<UByte>) {
         this.digest.update(data)
     }
 
@@ -53,7 +63,14 @@ public open class SimpleHmac<D> internal constructor(
         h.finalizeInto(out, newDFn)
     }
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = run { DebugStruct(f, "SimpleHmac").field("digest", this.digest).field("..", "..").finish(); Result.Ok<Unit, Error>(Unit) }
+    public open fun fmt(f: Formatter): Result<Unit, Error> =
+        run {
+            debugStructNew(f, "SimpleHmac")
+                .field("digest", this.digest)
+                .field("..", "..")
+                .finish()
+            Result.Ok<Unit, Error>(Unit)
+        }
 
     public companion object {
         public operator fun <D> invoke(

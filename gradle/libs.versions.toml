@@ -36,3 +36,7 @@ hmac-commonTest = [
   "sha2-kotlin",
   "zeroize-kotlin",
 ]
+rust-lang-commonMain = [
+  "digest-kotlin",
+  "rust-lang-kotlin",
+]
