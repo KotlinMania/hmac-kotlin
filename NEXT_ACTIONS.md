@@ -5,11 +5,11 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 2/3 (66.7%)
-- **Function parity:** 15/15 matched (target 45) — 100.0%
-- **Class/type parity:** 7/9 matched (target 7) — 77.8%
-- **Combined symbol parity:** 22/24 matched (target 52) — 91.7%
-- **Average inline-code cosine:** 0.29 (function body across 2 matched files)
-- **Average documentation cosine:** 0.56 (doc text across 2 matched files)
+- **Function parity:** 14/15 matched (target 17) — 93.3%
+- **Class/type parity:** 5/9 matched (target 5) — 55.6%
+- **Combined symbol parity:** 19/24 matched (target 22) — 79.2%
+- **Average inline-code cosine:** 0.26 (function body across 2 matched files)
+- **Average documentation cosine:** 1.00 (doc text across 2 matched files)
 - **Cheat-zeroed Files:** 0
 - **Critical Issues:** 2 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
@@ -29,27 +29,27 @@ No missing high-value files detected.
 
 Every matched file is listed below with function and type symbol parity.
 
-### 1. simple
+### 1. optim
 
-- **Target:** `Simple`
-- **Similarity:** 0.36
+- **Target:** `optim.Optim`
+- **Similarity:** 0.24
 - **Dependents:** 0
-- **Priority Score:** 21006.4
-- **Functions:** 7/7 matched (target 17)
+- **Priority Score:** 31407.6
+- **Functions:** 7/8 matched
+- **Missing functions:** `write_alg_name`
+- **Types:** 4/6 matched (target 4)
+- **Missing types:** `BlockSize`, `OutputSize`
+
+### 2. simple
+
+- **Target:** `simple.Simple`
+- **Similarity:** 0.28
+- **Dependents:** 0
+- **Priority Score:** 21007.2
+- **Functions:** 7/7 matched (target 9)
 - **Missing functions:** _none_
 - **Types:** 1/3 matched (target 1)
 - **Missing types:** `KeySize`, `OutputSize`
-
-### 2. optim
-
-- **Target:** `Optim`
-- **Similarity:** 0.22
-- **Dependents:** 0
-- **Priority Score:** 1407.8
-- **Functions:** 8/8 matched (target 28)
-- **Missing functions:** _none_
-- **Types:** 6/6 matched
-- **Missing types:** _none_
 
 ## Success Criteria
 
